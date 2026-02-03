@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Portal | Premium Access</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root { --mpesa: #2ecc71; --gold: #f1c40f; --bg: #0d1117; --card: #161b22; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #fff; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
+        .container { background: var(--card); width: 90%; max-width: 400px; padding: 35px 25px; border-radius: 24px; border: 1px solid #30363d; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        input { width: 100%; padding: 18px; margin: 15px 0; border-radius: 12px; border: 1px solid #30363d; background: #0d1117; color: white; font-size: 1.1rem; text-align: center; box-sizing: border-box; }
+        .btn { background: var(--mpesa); color: white; border: none; padding: 18px; width: 100%; border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .hidden { display: none; }
+        #stk-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13,17,23,0.95); flex-direction: column; justify-content: center; align-items: center; z-index: 100; }
+        .spinner { border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid var(--mpesa); border-radius: 50%; width: 45px; height: 45px; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="payment-page" class="container">
+        <span class="material-icons" style="font-size: 4rem; color: var(--gold);">stars</span>
+        <h1>Activate Premium</h1>
+        <p style="color: #8b949e;">Unlock $1,000 tasks by paying the <b>200 KES</b> registration fee.</p>
+        
+        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; margin: 20px 0;">
+            <small style="color: #8b949e;">PAY TO TILL</small>
+            <div style="font-size: 1.8rem; font-weight: bold; color: var(--mpesa);">448941</div>
+        </div>
+
+        <input type="number" id="phone" placeholder="Enter M-Pesa Number">
+        <button class="btn" onclick="pay()">RECEIVE PIN PROMPT</button>
+        <p style="font-size: 0.75rem; color: #484f58; margin-top: 15px;">Secure Activation for: fidelsteven71@gmail.com</p>
+    </div>
+
+    <div id="stk-overlay">
+        <div class="spinner"></div>
+        <h2>Requesting PIN...</h2>
+        <p style="color: #8b949e; padding: 0 40px;">Look at your phone screen and enter your PIN in the M-Pesa window.</p>
+        <button onclick="showVerify()" style="background:none; border:1px solid #30363d; color:#8b949e; margin-top:30px; padding:10px; border-radius:8px;">Already Paid? Enter Code</button>
+    </div>
+
+    <div id="verify-page" class="container hidden">
+        <h2>Enter M-Pesa Code</h2>
+        <p style="color: #8b949e;">Paste the code from your M-Pesa SMS below.</p>
+        <input type="text" id="code" placeholder="Example: RCK7..." maxlength="10">
+        <button class="btn" style="background:var(--gold); color:black;" onclick="finish()">ACTIVATE NOW</button>
+    </div>
+
+    <div id="dashboard" class="container hidden">
+        <span class="material-icons" style="color:var(--mpesa); font-size:4rem;">check_circle</span>
+        <h2>Account Active</h2>
+        <p>You can now start the $1,000 tasks.</p>
+        <button class="btn" onclick="alert('Survey starting...')">START SURVEYS</button>
+    </div>
+
+    <script>
+        function pay() {
+            if(document.getElementById('phone').value.length < 10) { alert("Enter valid number"); return; }
+            document.getElementById('stk-overlay').style.display = 'flex';
+            // This triggers the instant PIN prompt request
+            setTimeout(() => { window.location.href = "tel:*334*3*1*448941*200#"; }, 1000);
+        }
+        function showVerify() {
+            document.getElementById('stk-overlay').style.display = 'none';
+            document.getElementById('payment-page').classList.add('hidden');
+            document.getElementById('verify-page').classList.remove('hidden');
+        }
+        function finish() {
+            if(document.getElementById('code').value.length < 8) { alert("Invalid code"); return; }
+            document.getElementById('verify-page').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
